@@ -4,9 +4,14 @@ import SidebarSection from "./SidebarSection";
 
 import styles from "./Sidebar.module.css";
 import useInterview from "../../../hooks/useInterview.ts";
+import {useState} from "react";
 
 const Sidebar = () => {
     const { sections } = useInterview();
+
+    const [openedSectionId, setOpenedSectionId] = useState(
+        sections[0].id
+    );
 
     return (
         <Box className={styles.sidebar}>
@@ -19,6 +24,8 @@ const Sidebar = () => {
                     <SidebarSection
                         key={section.id}
                         section={section}
+                        isOpen={openedSectionId === section.id}
+                        onToggle={() => setOpenedSectionId(section.id)}
                     />
                 ))}
             </Flex>

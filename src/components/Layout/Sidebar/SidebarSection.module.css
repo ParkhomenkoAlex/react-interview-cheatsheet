@@ -4,3 +4,13 @@
 .title {
     margin-bottom: 4px;
 }
+
+.header {
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: 8px;
+}
+
+.questions {
+    padding-left: 18px;
+}
