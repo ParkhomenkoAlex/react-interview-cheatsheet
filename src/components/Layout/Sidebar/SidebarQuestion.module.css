@@ -1,0 +1,34 @@
+.button {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.button:hover {
+    background-color: var(--gray-4);
+}
+
+.indicator {
+    width: 3px;
+    height: 18px;
+    border-radius: 999px;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.indicatorActive {
+    background-color: var(--accent-9);
+}
+
+.title {
+    color: var(--gray-11);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+}
+
+.titleActive {
+    color: var(--accent-11);
+    font-weight: 600;
+}
