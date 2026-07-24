@@ -9,9 +9,17 @@ import {useState} from "react";
 const Sidebar = () => {
     const { sections } = useInterview();
 
-    const [openedSectionId, setOpenedSectionId] = useState(
-        sections[0].id
-    );
+    const [openedSectionIds, setOpenedSectionIds] = useState<string[]>([]);
+
+    const handleToggle = (sectionId: string) => {
+        setOpenedSectionIds((prev) => {
+            if (prev.includes(sectionId)) {
+                return prev.filter((id) => id !== sectionId);
+            }
+
+            return [...prev, sectionId];
+        });
+    };
 
     return (
         <Box className={styles.sidebar}>
@@ -24,8 +32,8 @@ const Sidebar = () => {
                     <SidebarSection
                         key={section.id}
                         section={section}
-                        isOpen={openedSectionId === section.id}
-                        onToggle={() => setOpenedSectionId(section.id)}
+                        isOpen={openedSectionIds.includes(section.id)}
+                        onToggle={() => handleToggle(section.id)}
                     />
                 ))}
             </Flex>
