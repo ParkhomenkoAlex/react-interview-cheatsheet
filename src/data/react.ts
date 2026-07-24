@@ -1,29 +1,29 @@
-import type { Question } from "../types/question";
+import {type Question} from "../types/question";
 
 export const reactQuestions: Question[] = [
     {
         id: "what-is-react",
         title: "Что такое React?",
-        slug: "react/what-is-react",
+        category: "React",
     },
     {
         id: "virtual-dom",
         title: "Virtual DOM",
-        slug: "react/virtual-dom",
+        category: "React",
     },
     {
         id: "jsx",
         title: "JSX",
-        slug: "react/jsx",
+        category: "React",
     },
     {
-        id: "props-vs-state",
+        id: "props-state",
         title: "Props vs State",
-        slug: "react/props-vs-state",
+        category: "React",
     },
     {
-        id: "use-state",
+        id: "usestate",
         title: "useState",
-        slug: "react/use-state",
+        category: "React",
     },
 ];
