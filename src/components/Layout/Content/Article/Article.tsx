@@ -4,6 +4,7 @@ import useInterview from "../../../../hooks/useInterview";
 import { loadMarkdown } from "../../../../utils/markdown";
 import styles from "./Article.module.css";
 import MarkdownRenderer from "../MarkdownRenderer/MarkdownRenderer.tsx";
+import Breadcrumb from "../Breadcrumb/Breadcrumb.tsx";
 
 const Article = () => {
     const { selectedQuestion } = useInterview();
@@ -28,6 +29,7 @@ const Article = () => {
 
     return (
         <Card className={styles.container}>
+            <Breadcrumb />
             <MarkdownRenderer markdown={markdown} />
         </Card>
     );

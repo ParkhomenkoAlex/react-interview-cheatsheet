@@ -1,0 +1,18 @@
+.container {
+    margin-bottom: 24px;
+}
+
+.section {
+    color: var(--gray-11);
+    font-size: 14px;
+}
+
+.separator {
+    color: var(--gray-9);
+}
+
+.question {
+    color: var(--accent-11);
+    font-size: 14px;
+    font-weight: 500;
+}
