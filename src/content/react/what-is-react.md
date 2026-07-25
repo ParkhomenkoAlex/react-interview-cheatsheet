@@ -1,20 +1,25 @@
-# Что такое React?
+# Что такое React
 
-React — это JavaScript-библиотека для создания пользовательских интерфейсов.
-
-## Основная идея
-
-React строит интерфейс из компонентов.
-
-## Что любят спрашивать
-
-- Почему React — библиотека, а не фреймворк?
-- Что такое Virtual DOM?
+React — это библиотека для создания пользовательских интерфейсов.
 
 ## Пример
 
 ```tsx
-const App = () => {
-    return <h1>Hello React</h1>;
-}
+import { useState } from "react";
+
+const Counter = () => {
+    const [count, setCount] = useState(0);
+
+    return (
+        <button onClick={() => setCount(count + 1)}>
+            {count}
+        </button>
+    );
+};
+
+export default Counter;
 ```
+
+Текст после примера.
+
+Используйте `useState`, когда необходимо хранить состояние.
