@@ -7,7 +7,7 @@ const Breadcrumb = () => {
     
     const currentSection = sections.find((section) =>
         section.questions.some(
-            (question) => question.id === selectedQuestion.id
+            (question) => question.id === selectedQuestion?.id
         )
     );
 
@@ -22,7 +22,7 @@ const Breadcrumb = () => {
             </Text>
 
             <Text className={styles.question}>
-                {selectedQuestion.title}
+                {selectedQuestion?.title}
             </Text>
         </Flex>
     );
