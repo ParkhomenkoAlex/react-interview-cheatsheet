@@ -10,7 +10,7 @@ interface Props {
 const SidebarQuestion = ({ question }: Props) => {
     const { selectedQuestion, setSelectedQuestion } = useInterview();
 
-    const isSelected = selectedQuestion.id === question.id;
+    const isSelected = selectedQuestion?.id === question.id;
 
     const buttonClassName = isSelected
         ? `${styles.button} ${styles.active}`

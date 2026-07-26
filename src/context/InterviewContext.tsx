@@ -6,7 +6,7 @@ interface InterviewContextType {
     sections: Section[];
     questions: Question[];
 
-    selectedQuestion: Question;
+    selectedQuestion: Question | null;
     setSelectedQuestion: (question: Question) => void;
 }
 

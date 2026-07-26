@@ -15,7 +15,7 @@ interface Props {
 
 const InterviewProvider = ({ children }: Props) => {
     const [selectedQuestion, setSelectedQuestion] =
-        useState<Question>(questions[0]);
+        useState<Question | null>(null);
 
     const value = useMemo(
         () => ({
