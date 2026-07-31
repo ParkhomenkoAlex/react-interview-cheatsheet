@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# React Interview Cheat Sheet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Небольшое веб-приложение со шпаргалками для подготовки к фронтенд- и React-собеседованиям. Материалы написаны в Markdown и сгруппированы по темам: JavaScript, TypeScript, React, браузер, HTML/CSS и другое.
 
-Currently, two official plugins are available:
+## Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Навигация по разделам и вопросам.
+- Поиск по названиям материалов.
+- Рендеринг Markdown с GitHub Flavored Markdown: таблицами, списками задач и зачёркнутым текстом.
+- Подсветка синтаксиса в блоках кода.
+- Ленивая загрузка статей: Markdown загружается только при открытии вопроса.
 
-## React Compiler
+## Стек
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 и TypeScript
+- Vite
+- Radix Themes
+- `react-markdown`, `remark-gfm` и `react-syntax-highlighter`
 
-## Expanding the ESLint configuration
+## Запуск
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Нужен Node.js, совместимый с актуальной версией Vite.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+После запуска Vite выведет локальный адрес приложения (обычно `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Команды
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Проверить код линтером
+npm run lint
 
+# Собрать production-версию
+npm run build
+
+# Локально открыть production-сборку
+npm run preview
 ```
+
+## Структура проекта
+
+```text
+src/
+├── components/       # Интерфейс: header, sidebar и статья
+├── content/          # Исходные Markdown-материалы
+├── context/          # Состояние выбранного вопроса
+├── data/             # Разделы и метаданные вопросов
+├── hooks/            # Пользовательские React-хуки
+├── types/            # TypeScript-типы
+└── utils/markdown.ts # Загрузка Markdown по slug
+```
+
+## Как добавить материал
+
+1. Создайте Markdown-файл в подходящей папке внутри `src/content`.
+2. Добавьте вопрос в соответствующий файл `src/data/*.ts`.
+3. Укажите `id`, отображаемый `title` и `slug` — путь к файлу **без** расширения `.md`, относительно `src/content`.
+
+Например, для файла `src/content/react/02-hooks/useReducer.md`:
+
+```ts
+{
+  id: "useReducer",
+  title: "useReducer",
+  slug: "react/02-hooks/useReducer",
+}
+```
+
+Проверьте результат командами `npm run lint` и `npm run build`.
+
+## Статус
+
+Проект развивается; материалы и их структура постепенно дополняются.
