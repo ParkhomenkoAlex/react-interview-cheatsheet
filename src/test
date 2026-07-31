@@ -1,0 +1,165 @@
+content/
+└── javascript/
+    ├── 01-basics/
+    │   ├── what-is-javascript.md
+    │   ├── variables.md                 // var, let, const, TDZ, hoisting
+    │   ├── data-types.md                // типы, примитивы, объекты
+    │   ├── type-conversion.md           // приведение типов, truthy/falsy, == ===
+    │   ├── scope.md                     // scope + lexical environment
+    │   ├── garbage-collection.md
+    │   └── strict-mode.md
+    │
+    ├── 02-functions/
+    │   ├── functions.md                 // declaration, expression, arrow
+    │   ├── this.md                      // this, context + call/apply/bind
+    │   ├── closures.md
+    │   ├── callbacks.md                 // callback + HOF
+    │   ├── recursion.md
+    │   ├── currying.md
+    │   └── generators.md
+    │
+    ├── 03-objects/
+    │   ├── objects.md
+    │   ├── destructuring.md
+    │   ├── spread-rest.md
+    │   ├── json.md
+    │   ├── prototype.md                // prototype + chain + new
+    │   ├── classes.md                  // class + inheritance + static + private
+    │   └── object-methods.md
+    │
+    ├── 04-arrays/
+    │   ├── arrays.md
+    │   ├── array-methods.md            // map/filter/find/some/every
+    │   ├── reduce.md
+    │   ├── sort.md
+    │   ├── slice-splice.md
+    │   └── common-array-tasks.md
+    │
+    ├── 05-collections/
+    │   ├── map-set.md
+    │   └── weakmap-weakset.md
+    │
+    ├── 06-async/
+    │   ├── event-loop.md               // stack + queue + micro/macrotasks
+    │   ├── promises.md                 // Promise + chaining
+    │   ├── promise-methods.md          // all, race, any, allSettled
+    │   ├── async-await.md
+    │   ├── fetch.md
+    │   └── abort-controller.md
+    │
+    ├── 07-browser/
+    │   ├── dom.md
+    │   ├── events.md                   // bubbling/capturing
+    │   ├── event-delegation.md
+    │   ├── storage.md                  // localStorage/sessionStorage/cookies
+    │   ├── browser-api.md              // history/location/intersection observer
+    │   └── timers.md                   // setTimeout/setInterval/requestAnimationFrame
+    │
+    ├── 08-modules/
+    │   ├── modules.md                  // import/export/default/named
+    │   └── dynamic-import.md
+    │
+    ├── 09-performance/
+    │   ├── debounce-throttle.md
+    │   ├── memory-leaks.md
+    │   └── optimization.md
+    │
+    ├── 10-network/
+    │   ├── http.md
+    │   ├── rest-api.md
+    │   ├── cors.md
+    │   └── authentication.md
+    │
+    └── 11-interview/
+        ├── junior-js-interview.md
+        ├── tricky-questions.md
+        ├── live-coding.md
+        └── cheat-sheet.md
+
+
+
+=====================
+REACT
+=====================
+===basics
+Что такое React?.md
+SPA.md
+Virtual DOM.md
+Reconciliation.md
+JSX.md
+Functional Components.md
+
+
+===Props / State
+props.md
+state.md
+controlled/uncontrolled components.md
+lifting state up.md
+
+
+===Хуки
+useState.md
+useEffect.md
+useMemo.md
+useCallback.md
+useRef.md
+useContext.md
+custom hooks.md
+
+
+===Рендеринг
+почему компонент рендерится.md
+React.memo.md
+key.md
+conditional rendering.md
+list rendering.md
+
+
+===Жизненный цикл
+аналог componentDidMount.md
+cleanup.md
+зависимости useEffect.md
+
+
+===Формы
+controlled inputs.md
+forms.md
+refs.md
+
+
+===Производительность
+lazy.md
+Suspense.md
+code splitting.md
+memoization.md
+
+
+===Архитектура
+Context API.md
+prop drilling.md
+composition.md
+children.md
+
+
+===React + JS
+Почему нельзя менять state напрямую?
+Почему setState асинхронный?
+Почему useState не обновляется сразу?
+batching
+
+
+
+
+
+=====================
+TypeScript
+=====================
+interface.md
+type.md
+extends.md
+generics.md
+keyof.md
+unknown.md
+any.md
+never.md
+enum.md

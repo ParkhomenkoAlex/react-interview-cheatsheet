@@ -178,7 +178,7 @@ try {
 
 ---
 
-# Promise API
+# Promise API (Статические методы)
 
 ## Promise.all()
 
