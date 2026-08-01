@@ -7,7 +7,7 @@ import {
 import type { Question } from "../types/question";
 
 import { InterviewContext } from "./InterviewContext";
-import {questions, sections} from "../data";
+import { sections } from "../data";
 
 interface Props {
     children: ReactNode;
@@ -20,7 +20,6 @@ const InterviewProvider = ({ children }: Props) => {
     const value = useMemo(
         () => ({
             sections,
-            questions,
             selectedQuestion,
             setSelectedQuestion,
         }),

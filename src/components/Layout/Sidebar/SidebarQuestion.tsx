@@ -29,7 +29,12 @@ const SidebarQuestion = ({ question }: Props) => {
     };
 
     return (
-        <Button variant="ghost" className={buttonClassName} onClick={handleClick}>
+        <Button
+            variant="ghost"
+            className={buttonClassName}
+            onClick={handleClick}
+            aria-current={isSelected ? "page" : undefined}
+        >
             <Flex align="center" gap="3" width="100%">
                 <span className={indicatorClass} />
 

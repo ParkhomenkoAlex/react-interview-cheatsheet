@@ -8,3 +8,14 @@
 
     border-right: 1px solid var(--gray-6);
 }
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        padding: 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--gray-6);
+    }
+}

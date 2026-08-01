@@ -1,4 +1,4 @@
-const markdownModules = import.meta.glob("../content/**/*.md", {
+export const markdownModules = import.meta.glob<string>("../content/**/*.md", {
     query: "?raw",
     import: "default",
 });

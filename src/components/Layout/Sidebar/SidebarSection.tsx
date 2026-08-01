@@ -15,7 +15,12 @@ interface Props {
 const SidebarSection = ({ section, isOpen, onToggle }: Props) => {
     return (
         <Flex direction="column" gap="2">
-            <Button variant="ghost" className={styles.header} onClick={onToggle}>
+            <Button
+                variant="ghost"
+                className={styles.header}
+                onClick={onToggle}
+                aria-expanded={isOpen}
+            >
                 <Flex align="center" justify="between" width="100%">
                     <Flex align="center" gap="2">
                         {isOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}

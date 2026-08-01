@@ -1,10 +1,10 @@
-import { Box, Flex, Heading, TextField } from "@radix-ui/themes";
+import { Box, Flex, Heading, Text, TextField } from "@radix-ui/themes";
+import { useMemo, useState } from "react";
 
 import SidebarSection from "./SidebarSection";
 
 import styles from "./Sidebar.module.css";
-import useInterview from "../../../hooks/useInterview.ts";
-import {useMemo, useState} from "react";
+import useInterview from "../../../hooks/useInterview";
 
 const Sidebar = () => {
     const { sections } = useInterview();
@@ -47,6 +47,7 @@ const Sidebar = () => {
             </Heading>
 
             <TextField.Root
+                aria-label="Search topics"
                 placeholder="Search topics..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -66,6 +67,12 @@ const Sidebar = () => {
                         onToggle={() => handleToggle(section.id)}
                     />
                 ))}
+
+                {isSearching && filteredSections.length === 0 && (
+                    <Text color="gray" size="2">
+                        No topics found.
+                    </Text>
+                )}
             </Flex>
         </Box>
     );

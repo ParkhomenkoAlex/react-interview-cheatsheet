@@ -6,26 +6,47 @@ import Breadcrumb from "../Breadcrumb/Breadcrumb";
 import MarkdownRenderer from "../MarkdownRenderer/MarkdownRenderer";
 import styles from "./Article.module.css";
 
+type ArticleState =
+    | { slug: string; status: "ready"; markdown: string }
+    | { slug: string; status: "error" };
+
 const Article = () => {
     const { selectedQuestion } = useInterview();
-    const [markdown, setMarkdown] = useState("");
+    const [articleState, setArticleState] = useState<ArticleState | null>(null);
 
     useEffect(() => {
         if (!selectedQuestion) {
             return;
         }
 
+        let isCurrentRequest = true;
+
         const loadArticle = async () => {
             try {
                 const article = await loadMarkdown(selectedQuestion.slug);
-                setMarkdown(article);
+                if (isCurrentRequest) {
+                    setArticleState({
+                        slug: selectedQuestion.slug,
+                        status: "ready",
+                        markdown: article,
+                    });
+                }
             } catch (error) {
                 console.error(error);
-                setMarkdown("# Article not found");
+                if (isCurrentRequest) {
+                    setArticleState({
+                        slug: selectedQuestion.slug,
+                        status: "error",
+                    });
+                }
             }
         };
 
         void loadArticle();
+
+        return () => {
+            isCurrentRequest = false;
+        };
     }, [selectedQuestion]);
 
     if (!selectedQuestion) {
@@ -38,10 +59,30 @@ const Article = () => {
         );
     }
 
+    const isLoading = articleState?.slug !== selectedQuestion.slug;
+    const hasError =
+        articleState?.slug === selectedQuestion.slug &&
+        articleState.status === "error";
+
     return (
         <Card className={styles.container}>
             <Breadcrumb />
-            <MarkdownRenderer markdown={markdown} />
+            {isLoading && (
+                <Text color="gray" size="3" role="status">
+                    Loading article…
+                </Text>
+            )}
+
+            {hasError && (
+                <Text color="red" size="3" role="alert">
+                    The article could not be loaded. Please try another topic.
+                </Text>
+            )}
+
+            {articleState?.slug === selectedQuestion.slug &&
+                articleState.status === "ready" && (
+                <MarkdownRenderer markdown={articleState.markdown} />
+            )}
         </Card>
     );
 };
