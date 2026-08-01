@@ -1,10 +1,9 @@
 import { createContext } from "react";
 
-import type {Question, Section} from "../types/question";
+import type { Question, Section } from "../types/question";
 
 interface InterviewContextType {
     sections: Section[];
-    questions: Question[];
 
     selectedQuestion: Question | null;
     setSelectedQuestion: (question: Question) => void;

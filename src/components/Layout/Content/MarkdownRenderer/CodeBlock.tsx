@@ -1,5 +1,6 @@
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { lazy, Suspense } from "react";
+
+const SyntaxHighlighter = lazy(() => import("./SyntaxHighlighter"));
 
 interface Props {
     children?: React.ReactNode;
@@ -7,7 +8,7 @@ interface Props {
 }
 
 const CodeBlock = ({ children, className }: Props) => {
-    const match = /language-(\w+)/.exec(className || "");
+    const match = /language-([\w-]+)/.exec(className || "");
 
     if (!match) {
         return (
@@ -17,14 +18,12 @@ const CodeBlock = ({ children, className }: Props) => {
         );
     }
 
+    const code = String(children).replace(/\n$/, "");
+
     return (
-        <SyntaxHighlighter
-            style={oneDark}
-            language={match[1]}
-            PreTag="div"
-        >
-            {String(children).replace(/\n$/, "")}
-        </SyntaxHighlighter>
+        <Suspense fallback={<code className={className}>{code}</code>}>
+            <SyntaxHighlighter language={match[1]}>{code}</SyntaxHighlighter>
+        </Suspense>
     );
 };
 

@@ -1,6 +1,6 @@
 import { Flex, Text } from "@radix-ui/themes";
 import styles from "./Breadcrumb.module.css";
-import useInterview from "../../../../hooks/useInterview.ts";
+import useInterview from "../../../../hooks/useInterview";
 
 const Breadcrumb = () => {
     const { sections, selectedQuestion } = useInterview();
